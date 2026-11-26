@@ -1,0 +1,33 @@
+{
+  "name": "ekal-english",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/server.ts --dev",
+    "build": "tsc --noEmit && vite build",
+    "build:cloud": "tsc --noEmit && vite build --mode cloud --outDir dist-cloud",
+    "deploy:cloud": "npm run build:cloud && wrangler deploy",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "test": "node --test src/*.test.ts",
+    "check:voice": "node --env-file-if-exists=.env src/voice.ts --check",
+    "setup:voice": "node --env-file-if-exists=.env src/voice.ts --download"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261125.1",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "playwright": "^1.65.1",
+    "typescript": "latest",
+    "vite": "^7.2.0",
+    "wrangler": "^4.168.0"
+  }
+}

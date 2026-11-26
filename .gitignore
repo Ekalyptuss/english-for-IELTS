@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-cloud/
+.wrangler/
+.dev.vars*
+.cloud-access-key
+.env
+.venv/
+__pycache__/
+*.log
+*.tsbuildinfo
